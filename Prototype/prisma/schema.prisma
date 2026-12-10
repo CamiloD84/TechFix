@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Usuarios del sistema con roles: ADMIN | RECEPCIONISTA | TECNICO
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  email        String   @unique
+  password     String
+  rol          String   @default("TECNICO")
+  especialidad String?
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  ordenes      Orden[]
+}
+
+model Cliente {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  documento String   @unique
+  telefono  String
+  email     String?
+  createdAt DateTime @default(now())
+  equipos   Equipo[]
+  ordenes   Orden[]
+}
+
+model Equipo {
+  id          Int      @id @default(autoincrement())
+  numeroSerie String   @unique
+  tipo        String
+  marca       String
+  modelo      String
+  clienteId   Int
+  cliente     Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  ordenes     Orden[]
+  createdAt   DateTime @default(now())
+}
+
+// Entidad central: orden de servicio con maquina de estados
+model Orden {
+  id           Int               @id @default(autoincrement())
+  codigo       String            @unique
+  descripcion  String
+  estado       String            @default("RECIBIDO")
+  clienteId    Int
+  cliente      Cliente           @relation(fields: [clienteId], references: [id])
+  equipoId     Int
+  equipo       Equipo            @relation(fields: [equipoId], references: [id])
+  tecnicoId    Int?
+  tecnico      Usuario?          @relation(fields: [tecnicoId], references: [id])
+  fechaIngreso DateTime          @default(now())
+  fechaEntrega DateTime?
+  historial    HistorialEstado[]
+  repuestos    Repuesto[]
+}
+
+// Auditoria inmutable de cambios de estado (RF-06)
+model HistorialEstado {
+  id             Int      @id @default(autoincrement())
+  ordenId        Int
+  orden          Orden    @relation(fields: [ordenId], references: [id], onDelete: Cascade)
+  estadoAnterior String?
+  estadoNuevo    String
+  usuario        String   @default("Sistema")
+  observacion    String?
+  fecha          DateTime @default(now())
+}
+
+// Repuestos solicitados e instalados (RF-08)
+model Repuesto {
+  id          Int      @id @default(autoincrement())
+  ordenId     Int
+  orden       Orden    @relation(fields: [ordenId], references: [id], onDelete: Cascade)
+  descripcion String
+  costo       Float    @default(0)
+  estado      String   @default("SOLICITADO")
+  createdAt   DateTime @default(now())
+}
