@@ -1,0 +1,18 @@
+npm notice run techfix-prototype@0.1.0 lint
+npm notice run eslint .
+
+C:\Users\Camiv\Escritorio\University\Universidad\Repo\TechFix\Prototype\coverage\block-navigation.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+C:\Users\Camiv\Escritorio\University\Universidad\Repo\TechFix\Prototype\coverage\prettify.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+C:\Users\Camiv\Escritorio\University\Universidad\Repo\TechFix\Prototype\coverage\sorter.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+C:\Users\Camiv\Escritorio\University\Universidad\Repo\TechFix\Prototype\coverage\theme.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+Ô£û 4 problems (0 errors, 4 warnings)
+  0 errors and 4 warnings potentially fixable with the `--fix` option.
+
